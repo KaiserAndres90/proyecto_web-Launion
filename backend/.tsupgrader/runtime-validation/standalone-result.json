@@ -1,0 +1,60 @@
+{
+  "planHash": "df262a1fadb944b05d583c94541664d0b0e869054a7c26cfc74f67d6d55b7e0e",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-02T14:47:39.6708737Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 30007,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E backend@1.0.0 test\r\n\u003E node --experimental-vm-modules node_modules/jest/bin/jest.js --verbose\r\n\r\n(node:30328) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\r\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\r\n(node:29120) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\r\n(Use \u0060node --trace-warnings ...\u0060 to show where the warning was created)\r\n\u001B[0mGET /api/v1/solicitudes \u001B[32m200\u001B[0m 7.600 ms - 190\u001B[0m\r\n\u001B[0mPOST /api/v1/solicitudes \u001B[32m201\u001B[0m 37.156 ms - 266\u001B[0m\r\nTest Suites: 2 passed, 2 total\r\nTests:       4 passed, 4 total\r\nSnapshots:   0 total\r\nTime:        5.562 s\r\nRan all test suites.\r\n",
+        "durationMs": 8848,
+        "testResults": {
+          "testFramework": "jest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 4,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "F:\\CERTIFICACION\\UNIVERSIDAD\\Pagina web_LaUnion\\proyecto_web-Launion\\backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "F:\\CERTIFICACION\\UNIVERSIDAD\\Pagina web_LaUnion\\proyecto_web-Launion\\backend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
