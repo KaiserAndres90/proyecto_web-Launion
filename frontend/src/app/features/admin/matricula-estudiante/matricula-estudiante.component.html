@@ -1,0 +1,108 @@
+<section class="enrollment-page container-fluid px-3 px-lg-4 py-4 py-lg-5">
+  <div class="enrollment-heading mb-4">
+    <span class="enrollment-heading__icon" aria-hidden="true">
+      <i class="bi bi-person-vcard"></i>
+    </span>
+    <div>
+      <p class="text-uppercase small fw-bold mb-1">Gestión académica</p>
+      <h1 class="h2 fw-bold mb-1">Matrícula de estudiante</h1>
+      <p class="text-secondary mb-0">Crea el acceso del estudiante al Campus Virtual.</p>
+    </div>
+  </div>
+
+  <div class="enrollment-card card border-0 shadow-sm">
+    <div class="card-body p-4 p-lg-5">
+      <form [formGroup]="formulario" (ngSubmit)="registrarEstudiante()" novalidate>
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <label for="student-name" class="form-label fw-semibold">Nombre completo</label>
+            <input
+              id="student-name"
+              type="text"
+              class="form-control"
+              formControlName="nombre"
+              autocomplete="name"
+              placeholder="Nombre y apellidos"
+            >
+            @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+              <div class="form-text text-danger">Ingresa un nombre de al menos 2 caracteres.</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="student-email" class="form-label fw-semibold">Correo electrónico</label>
+            <input
+              id="student-email"
+              type="email"
+              class="form-control"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="estudiante@correo.com"
+            >
+            @if (formulario.controls.email.touched && formulario.controls.email.invalid) {
+              <div class="form-text text-danger">Ingresa un correo válido.</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="student-phone" class="form-label fw-semibold">Teléfono</label>
+            <input
+              id="student-phone"
+              type="tel"
+              class="form-control"
+              formControlName="telefono"
+              autocomplete="tel"
+              placeholder="3001234567"
+            >
+            @if (formulario.controls.telefono.touched && formulario.controls.telefono.invalid) {
+              <div class="form-text text-danger">Ingresa un teléfono válido (7 a 15 caracteres).</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="student-password" class="form-label fw-semibold">Contraseña temporal</label>
+            <input
+              id="student-password"
+              type="password"
+              class="form-control"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="Mínimo 8 caracteres"
+            >
+            @if (formulario.controls.password.touched && formulario.controls.password.invalid) {
+              <div class="form-text text-danger">La contraseña temporal debe tener al menos 8 caracteres.</div>
+            }
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="student-category" class="form-label fw-semibold">Categoría del curso</label>
+            <select id="student-category" class="form-select" formControlName="categoriaCurso">
+              <option value="A1">A1 — Motocicleta hasta 125 c. c.</option>
+              <option value="A2">A2 — Motocicleta mayor a 125 c. c.</option>
+              <option value="B1">B1 — Automóvil particular</option>
+              <option value="B2">B2 — Camión o bus particular</option>
+              <option value="B3">B3 — Vehículo articulado particular</option>
+              <option value="C1">C1 — Automóvil de servicio público</option>
+              <option value="C2">C2 — Camión o bus de servicio público</option>
+              <option value="C3">C3 — Vehículo articulado de servicio público</option>
+            </select>
+          </div>
+        </div>
+
+        @if (successMessage) {
+          <div class="alert alert-success mt-4 mb-0" role="status">{{ successMessage }}</div>
+        }
+        @if (errorMessage) {
+          <div class="alert alert-danger mt-4 mb-0" role="alert">{{ errorMessage }}</div>
+        }
+
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn enrollment-submit px-4 py-2" type="submit" [disabled]="isSubmitting">
+            <i class="bi bi-person-plus me-2" aria-hidden="true"></i>
+            {{ isSubmitting ? 'Registrando...' : 'Registrar Estudiante' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

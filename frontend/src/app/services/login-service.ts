@@ -20,6 +20,13 @@ export class LoginService {
     });
   }
 
+  loginEstudiante(credential: Credential): Observable<any> {
+    return this.httpClient.post('http://localhost:4000/api/auth/login-estudiante', {
+      email: credential.username.trim().toLowerCase(),
+      password: credential.password,
+    });
+  }
+
   decodeToken(token: string): any {
     return jwtDecode(token);
   }

@@ -1,0 +1,43 @@
+.student-dashboard {
+  min-height: calc(100vh - 3rem);
+}
+
+.student-eyebrow {
+  color: #638e24;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.student-menu-card {
+  border: 1px solid #e6ebdf;
+  border-radius: 1rem;
+  color: #333;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.student-menu-card:hover,
+.student-menu-card:focus-visible {
+  box-shadow: 0 0.75rem 1.75rem #3333331a !important;
+  transform: translateY(-3px);
+}
+
+.student-menu-icon {
+  align-items: center;
+  background: #8cc63f;
+  border-radius: 0.9rem;
+  color: #333;
+  display: inline-flex;
+  font-size: 1.4rem;
+  height: 3.25rem;
+  justify-content: center;
+  width: 3.25rem;
+}
+
+.student-menu-link {
+  color: #547b1b;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.5rem;
+}

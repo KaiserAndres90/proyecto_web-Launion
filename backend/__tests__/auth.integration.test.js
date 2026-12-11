@@ -94,6 +94,57 @@ describe('integración de autenticación', () => {
     );
   });
 
+  it('POST /api/v1/auth/register guarda categoría para estudiante', async () => {
+    const usuario = {
+      _id: 'estudiante-1',
+      rol: 'estudiante',
+      toObject: () => ({
+        _id: 'estudiante-1',
+        nombre: 'Luis',
+        email: 'luis@example.com',
+        rol: 'estudiante',
+        categoriaCurso: 'B1',
+      }),
+    };
+    mockCreate.mockResolvedValue(usuario);
+
+    const response = await request(app)
+      .post('/api/v1/auth/register')
+      .send({
+        nombre: 'Luis',
+        email: 'luis@example.com',
+        telefono: '3001234567',
+        password: 'clave-segura',
+        rol: 'estudiante',
+        categoriaCurso: 'B1',
+      });
+
+    expect(response.statusCode).toBe(201);
+    expect(mockCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        rol: 'estudiante',
+        categoriaCurso: 'B1',
+      })
+    );
+    expect(mockGenerateToken).toHaveBeenCalledWith('estudiante-1', 'estudiante');
+  });
+
+  it('rechaza una categoría inválida para la matrícula', async () => {
+    const response = await request(app)
+      .post('/api/v1/auth/register')
+      .send({
+        nombre: 'Luis',
+        email: 'luis@example.com',
+        telefono: '3001234567',
+        password: 'clave-segura',
+        rol: 'estudiante',
+        categoriaCurso: 'Z9',
+      });
+
+    expect(response.statusCode).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
+  });
+
   it('POST /api/v1/auth/login inicia sesión con credenciales válidas', async () => {
     // Arrange: simula el resultado del modelo y la contraseña verificada.
     const usuario = {
@@ -145,6 +196,47 @@ describe('integración de autenticación', () => {
       message: 'Credenciales inválidas',
     });
     expect(mockGenerateToken).not.toHaveBeenCalled();
+  });
+
+  it('POST /api/v1/auth/login-estudiante rechaza administradores', async () => {
+    const usuario = {
+      rol: 'admin',
+      activo: true,
+      matchPassword: jest.fn().mockResolvedValue(true),
+    };
+    mockFindOne.mockReturnValue({
+      select: jest.fn().mockResolvedValue(usuario),
+    });
+
+    const response = await request(app)
+      .post('/api/v1/auth/login-estudiante')
+      .send({ email: 'admin@example.com', password: 'correcta' });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.body.success).toBe(false);
+    expect(mockGenerateToken).not.toHaveBeenCalled();
+  });
+
+  it('POST /api/v1/auth/login-estudiante permite estudiantes', async () => {
+    const usuario = {
+      _id: 'estudiante-1',
+      rol: 'estudiante',
+      activo: true,
+      matchPassword: jest.fn().mockResolvedValue(true),
+      save: jest.fn().mockResolvedValue(undefined),
+      toObject: () => ({ _id: 'estudiante-1', rol: 'estudiante' }),
+    };
+    mockFindOne.mockReturnValue({
+      select: jest.fn().mockResolvedValue(usuario),
+    });
+
+    const response = await request(app)
+      .post('/api/v1/auth/login-estudiante')
+      .send({ email: 'ALUMNO@example.com', password: 'correcta' });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.usuario.rol).toBe('estudiante');
+    expect(mockGenerateToken).toHaveBeenCalledWith('estudiante-1', 'estudiante');
   });
 
   it('rechaza solicitudes de login con email inválido antes de consultar el modelo', async () => {

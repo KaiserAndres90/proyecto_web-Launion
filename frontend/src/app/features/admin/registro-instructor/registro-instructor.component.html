@@ -1,0 +1,73 @@
+<section class="container-fluid px-3 px-lg-4 py-4" aria-labelledby="instructor-title">
+  <div class="mb-4">
+    <p class="eyebrow">Administración</p>
+    <h1 id="instructor-title" class="h2 fw-bold mb-2">Registro de Instructores</h1>
+    <p class="text-secondary mb-0">Registra instructores y su área de enseñanza.</p>
+  </div>
+
+  <div class="card instructor-card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      @if (exito) {
+        <div class="alert alert-success" role="status">{{ exito }}</div>
+      }
+      @if (error) {
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="guardarInstructor()" novalidate>
+        <div class="mb-3">
+          <label for="nombre-instructor" class="form-label fw-semibold">Nombre</label>
+          <input
+            id="nombre-instructor"
+            class="form-control"
+            type="text"
+            formControlName="nombre"
+            autocomplete="name"
+            maxlength="150"
+            [class.is-invalid]="formulario.controls.nombre.invalid && formulario.controls.nombre.touched"
+          >
+          @if (formulario.controls.nombre.invalid && formulario.controls.nombre.touched) {
+            <div class="invalid-feedback">Ingresa el nombre del instructor (máximo 150 caracteres).</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="cedula-instructor" class="form-label fw-semibold">Cédula</label>
+          <input
+            id="cedula-instructor"
+            class="form-control"
+            type="text"
+            formControlName="cedula"
+            autocomplete="off"
+            maxlength="30"
+            [class.is-invalid]="formulario.controls.cedula.invalid && formulario.controls.cedula.touched"
+          >
+          @if (formulario.controls.cedula.invalid && formulario.controls.cedula.touched) {
+            <div class="invalid-feedback">Ingresa la cédula del instructor (máximo 30 caracteres).</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label for="ensenanza-instructor" class="form-label fw-semibold">Enseñanza</label>
+          <select
+            id="ensenanza-instructor"
+            class="form-select"
+            formControlName="ensenanza"
+            [class.is-invalid]="formulario.controls.ensenanza.invalid && formulario.controls.ensenanza.touched"
+          >
+            <option value="">Selecciona un área</option>
+            <option value="carro">Carro</option>
+            <option value="moto">Moto</option>
+          </select>
+          @if (formulario.controls.ensenanza.invalid && formulario.controls.ensenanza.touched) {
+            <div class="invalid-feedback">Selecciona Carro o Moto.</div>
+          }
+        </div>
+
+        <button class="btn btn-cea" type="submit" [disabled]="guardando">
+          @if (guardando) { Guardando… } @else { Guardar Instructor }
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

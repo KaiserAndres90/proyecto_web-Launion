@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark site-navbar" aria-label="Navegación principal">
+<nav class="navbar navbar-expand-xl navbar-dark bg-dark site-navbar" aria-label="Navegación principal">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" routerLink="/inicio" aria-label="CEA Conductores La Unión, inicio" (click)="closeMenu()">
       <img src="/logo-cea.jpg" alt="Logo CEA" height="45" class="me-2 brand__logo">
@@ -16,7 +16,7 @@
     </button>
 
     <div class="collapse navbar-collapse" id="primary-navigation" [class.show]="menuOpen">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
         <li class="nav-item">
           <a class="nav-link" routerLink="/inicio" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Inicio</a>
         </li>
@@ -37,10 +37,15 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/contacto" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu()">Contacto</a>
         </li>
-        <li class="nav-item ms-lg-2">
+        <li class="nav-item navbar-action">
           <a class="btn btn-success navigation__cta" routerLink="/solicitud" (click)="closeMenu()">Solicitar información <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </li>
-        <li class="nav-item ms-lg-2">
+        <li class="nav-item navbar-action">
+          <a class="btn btn-success navigation__cta" routerLink="/estudiante/inicio" (click)="closeMenu()">
+            <i class="bi bi-mortarboard me-1" aria-hidden="true"></i> Campus Virtual
+          </a>
+        </li>
+        <li class="nav-item navbar-action">
           <a class="btn btn-outline-light" routerLink="/admin/login" (click)="closeMenu()">
             <i class="bi bi-shield-lock me-1" aria-hidden="true"></i> KYBER
           </a>

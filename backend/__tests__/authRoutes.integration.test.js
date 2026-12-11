@@ -9,6 +9,7 @@ const allowRoles = () => noOp;
 
 jest.unstable_mockModule('../src/controllers/authController.js', () => ({
   login: mockLogin,
+  loginEstudiante: noOp,
   forgotPassword: noOp,
   obtenerPerfil: noOp,
   registrarUsuario: noOp,

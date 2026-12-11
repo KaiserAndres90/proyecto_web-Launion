@@ -12,6 +12,16 @@ dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 const importarDatos = async () => {
   try {
+    const estudianteEmail =
+      process.env.SEED_STUDENT_EMAIL?.trim().toLowerCase() ||
+      'estudiante@launion.com';
+    const estudiantePassword = process.env.SEED_STUDENT_PASSWORD;
+    if (!estudiantePassword || estudiantePassword.length < 8) {
+      throw new Error(
+        'Configura SEED_STUDENT_PASSWORD (mínimo 8 caracteres) en backend/.env antes de ejecutar el seeder.'
+      );
+    }
+
     const mongoUri = process.env.MONGODB || process.env.DATABASE;
     if (!mongoUri) {
       throw new Error('La variable MONGODB o DATABASE no está definida en el archivo .env');
@@ -35,7 +45,16 @@ const importarDatos = async () => {
       { nombre: 'Auxiliar de Práctica CEA', email: 'auxiliar.practica@launion.com', telefono: '3009876545', password: 'auxiliar123', rol: 'aux_practica' },
       { nombre: 'Auxiliar de Documentación CEA', email: 'auxiliar.documentacion@launion.com', telefono: '3009876546', password: 'auxiliar123', rol: 'aux_documentacion' },
     ]);
-    console.log(`👥 ${usuarios.length} usuarios creados`);
+    const estudiante = await Usuario.create({
+      nombre: 'Estudiante de prueba',
+      email: estudianteEmail,
+      telefono: '3000000000',
+      password: estudiantePassword,
+      rol: 'estudiante',
+      categoriaCurso: 'B1',
+    });
+    console.log(`👥 ${usuarios.length + 1} usuarios creados`);
+    console.log(`🎓 Estudiante de prueba creado: ${estudiante.email}`);
 
     console.log('⏳ Creando cursos...');
     const cursos = await Curso.create([

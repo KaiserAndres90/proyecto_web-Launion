@@ -1,0 +1,176 @@
+<main class="evaluation-page container py-5">
+  <a routerLink="/estudiante/inicio" class="back-link text-decoration-none">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al campus
+  </a>
+
+  <header class="mt-4 mb-4">
+    <p class="evaluation-eyebrow mb-2">Tu opinión cuenta</p>
+    <h1 id="evaluation-title" class="h2 mb-2">Evaluación del servicio</h1>
+    <p class="text-secondary mb-3">Selecciona a quién deseas evaluar y califica tu experiencia.</p>
+    <div class="likert-legend" aria-label="Escala de evaluación">
+      <span *ngFor="let opcion of opciones" class="likert-legend-item">
+        <strong>{{ opcion.valor }}</strong>
+        <span>{{ opcion.descripcion }}</span>
+      </span>
+    </div>
+  </header>
+
+  @if (error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+  @if (exito) {
+    <div class="alert alert-success" role="status">{{ exito }}</div>
+  }
+  @if (errorCargaInstructores) {
+    <div class="alert alert-danger" role="alert">{{ errorCargaInstructores }}</div>
+  }
+
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate aria-labelledby="evaluation-title">
+    <label for="instructorId" class="form-label fw-semibold">Selecciona al instructor a evaluar</label>
+    <div
+      *ngIf="cargandoInstructores"
+      class="instructor-skeleton mb-4"
+      role="status"
+      aria-label="Cargando instructores"
+    >
+      <span class="instructor-skeleton-line"></span>
+      <span class="instructor-skeleton-line instructor-skeleton-line--short"></span>
+    </div>
+    <select
+      *ngIf="!cargandoInstructores && !errorCargaInstructores"
+      id="instructorId"
+      class="form-select mb-4"
+      formControlName="instructorId"
+      (change)="seleccionarInstructor($event)"
+      [attr.aria-describedby]="formulario.controls.instructorId.touched && formulario.controls.instructorId.invalid ? 'instructor-error' : null"
+    >
+      <option value="" disabled>Selecciona un instructor</option>
+      <optgroup label="Instructores de Carro">
+        <option
+          *ngFor="let instructor of instructoresCarro; trackBy: trackByInstructorId"
+          [value]="instructor._id"
+        >{{ instructor.nombre }}</option>
+      </optgroup>
+      <optgroup label="Instructores de Moto">
+        <option
+          *ngFor="let instructor of instructoresMoto; trackBy: trackByInstructorId"
+          [value]="instructor._id"
+        >{{ instructor.nombre }}</option>
+      </optgroup>
+    </select>
+    <div
+      *ngIf="!cargandoInstructores && !errorCargaInstructores && listaInstructores.length === 0"
+      class="alert alert-info"
+      role="status"
+    >No hay instructores registrados para evaluar.</div>
+    <div
+      *ngIf="formulario.controls.instructorId.touched && formulario.controls.instructorId.invalid"
+      id="instructor-error"
+      class="text-danger small mb-3"
+    >Selecciona un instructor para continuar.</div>
+
+    <div *ngIf="!instructorSeleccionado" class="alert alert-info" role="status">
+      Por favor, selecciona un instructor para comenzar la evaluación
+    </div>
+
+    <ng-container *ngIf="instructorSeleccionado as seleccionado">
+      <div class="alert alert-success" role="status">
+        Evaluarás a <strong>{{ seleccionado.nombre }}</strong>
+        ({{ seleccionado.ensenanza === 'carro' ? 'Carro' : 'Moto' }}).
+      </div>
+      <section
+        *ngIf="bloqueInstructorSeleccionado as bloque"
+        class="evaluation-card card border-0 shadow-sm mb-4"
+        [attr.aria-labelledby]="bloque.id + '-title'"
+      >
+        <div class="card-body p-4 p-md-5">
+          <h2 [id]="bloque.id + '-title'" class="h4 mb-4">{{ bloque.titulo }}</h2>
+          <div [formGroup]="formulario.controls.respuestasInstructor">
+            <fieldset *ngFor="let pregunta of bloque.preguntas" class="rating-fieldset mb-4">
+              <legend class="question-label">{{ pregunta.texto }}</legend>
+              <div class="likert-options" role="radiogroup" [attr.aria-label]="pregunta.texto">
+                <div *ngFor="let opcion of opciones" class="likert-option">
+                  <input
+                    type="radio"
+                    class="btn-check"
+                    [id]="bloque.id + '-' + pregunta.id + '-' + opcion.valor"
+                    [name]="'respuestasInstructor-' + pregunta.id"
+                    [value]="opcion.valor"
+                    [checked]="formulario.controls.respuestasInstructor.controls[pregunta.id].value === opcion.valor"
+                    [attr.aria-label]="opcion.valor + ': ' + opcion.descripcion"
+                    (change)="calificar('respuestasInstructor', pregunta.id, opcion.valor)"
+                  >
+                  <label
+                    class="btn btn-outline-success likert-button"
+                    [for]="bloque.id + '-' + pregunta.id + '-' + opcion.valor"
+                    [attr.title]="opcion.descripcion"
+                  >{{ opcion.valor }}</label>
+                </div>
+              </div>
+              <small
+                *ngIf="formulario.controls.respuestasInstructor.controls[pregunta.id].invalid && formulario.controls.respuestasInstructor.controls[pregunta.id].touched"
+                class="text-danger d-block mt-2"
+              >Selecciona una opción del 1 al 5.</small>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <section class="evaluation-card card border-0 shadow-sm mb-4" aria-labelledby="satisfaccion-title">
+        <div class="card-body p-4 p-md-5">
+          <h2 id="satisfaccion-title" class="h4 mb-4">Satisfacción General (CEA)</h2>
+          <div [formGroup]="formulario.controls.satisfaccionGeneral">
+            <fieldset *ngFor="let pregunta of preguntasSatisfaccionGeneral" class="rating-fieldset mb-4">
+              <legend class="question-label">{{ pregunta.texto }}</legend>
+              <div class="likert-options" role="radiogroup" [attr.aria-label]="pregunta.texto">
+                <div *ngFor="let opcion of opciones" class="likert-option">
+                  <input
+                    type="radio"
+                    class="btn-check"
+                    [id]="'general-' + pregunta.id + '-' + opcion.valor"
+                    [name]="'satisfaccionGeneral-' + pregunta.id"
+                    [value]="opcion.valor"
+                    [checked]="formulario.controls.satisfaccionGeneral.controls[pregunta.id].value === opcion.valor"
+                    [attr.aria-label]="opcion.valor + ': ' + opcion.descripcion"
+                    (change)="calificar('satisfaccionGeneral', pregunta.id, opcion.valor)"
+                  >
+                  <label
+                    class="btn btn-outline-success likert-button"
+                    [for]="'general-' + pregunta.id + '-' + opcion.valor"
+                    [attr.title]="opcion.descripcion"
+                  >{{ opcion.valor }}</label>
+                </div>
+              </div>
+              <small
+                *ngIf="formulario.controls.satisfaccionGeneral.controls[pregunta.id].invalid && formulario.controls.satisfaccionGeneral.controls[pregunta.id].touched"
+                class="text-danger d-block mt-2"
+              >Selecciona una opción del 1 al 5.</small>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <section class="evaluation-card card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <label for="comentario" class="form-label fw-semibold">
+            Comentarios o sugerencias
+            <span class="text-secondary fw-normal">(opcional)</span>
+          </label>
+          <textarea
+            id="comentario"
+            rows="4"
+            maxlength="1000"
+            class="form-control"
+            formControlName="comentario"
+            placeholder="Comparte cualquier comentario o sugerencia adicional"
+          ></textarea>
+          <div class="form-text text-end">{{ formulario.controls.comentario.value.length }}/1000</div>
+
+          <button class="btn btn-cea mt-4 w-100" type="submit" [disabled]="enviando">
+            @if (enviando) { Enviando… } @else { Enviar Evaluación }
+          </button>
+        </div>
+      </section>
+    </ng-container>
+  </form>
+</main>

@@ -22,6 +22,7 @@ jest.unstable_mockModule('nodemailer', () => ({
 const {
   forgotPassword,
   login,
+  loginEstudiante,
   obtenerPerfil,
   registrarUsuario,
 } = await import('../src/controllers/authController.js');
@@ -122,6 +123,35 @@ describe('authController', () => {
       expect.objectContaining({ rol: 'aux_atencion' })
     );
     expect(res.status).toHaveBeenCalledWith(201);
+  });
+
+  it('permite registrar estudiantes mediante el flujo administrativo', async () => {
+    mockCreate.mockResolvedValue({
+      _id: 'estudiante-1',
+      rol: 'estudiante',
+      toObject: () => ({ _id: 'estudiante-1', rol: 'estudiante' }),
+    });
+    const res = createResponse();
+
+    await registrarUsuario(
+      {
+        body: {
+          nombre: 'Luis',
+          email: 'luis@example.com',
+          rol: 'estudiante',
+          categoriaCurso: 'B1',
+        },
+      },
+      res
+    );
+
+    expect(mockCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        rol: 'estudiante',
+        categoriaCurso: 'B1',
+      })
+    );
+    expect(mockGenerateToken).toHaveBeenCalledWith('estudiante-1', 'estudiante');
   });
 
   it('propaga errores de base de datos durante el registro', async () => {
@@ -226,6 +256,74 @@ describe('authController', () => {
 
     // Act y Assert: login rechaza la promesa; no declara un catch local.
     await expect(login(req, res)).rejects.toBe(error);
+  });
+
+  it('inicia sesión para estudiantes y emite un token con su rol', async () => {
+    const usuario = {
+      _id: 'estudiante-1',
+      rol: 'estudiante',
+      activo: true,
+      matchPassword: jest.fn().mockResolvedValue(true),
+      save: jest.fn().mockResolvedValue(undefined),
+      toObject: () => ({ _id: 'estudiante-1', rol: 'estudiante' }),
+    };
+    const select = jest.fn().mockResolvedValue(usuario);
+    mockFindOne.mockReturnValue({ select });
+    const res = createResponse();
+
+    await loginEstudiante(
+      { body: { email: ' ESTUDIANTE@EXAMPLE.COM ', password: 'correcta' } },
+      res
+    );
+
+    expect(mockFindOne).toHaveBeenCalledWith({ email: 'estudiante@example.com' });
+    expect(usuario.matchPassword).toHaveBeenCalledWith('correcta');
+    expect(usuario.save).toHaveBeenCalledTimes(1);
+    expect(mockGenerateToken).toHaveBeenCalledWith('estudiante-1', 'estudiante');
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      success: true,
+      token: 'token-de-prueba',
+      usuario: { _id: 'estudiante-1', rol: 'estudiante' },
+    });
+  });
+
+  it('deniega a usuarios no estudiantes con credenciales correctas', async () => {
+    mockFindOne.mockReturnValue({
+      select: jest.fn().mockResolvedValue({
+        _id: 'admin-1',
+        rol: 'admin',
+        activo: true,
+        matchPassword: jest.fn().mockResolvedValue(true),
+      }),
+    });
+    const res = createResponse();
+
+    await loginEstudiante(
+      { body: { email: 'admin@example.com', password: 'correcta' } },
+      res
+    );
+
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(mockGenerateToken).not.toHaveBeenCalled();
+  });
+
+  it('rechaza credenciales inválidas en el login de estudiantes', async () => {
+    mockFindOne.mockReturnValue({
+      select: jest.fn().mockResolvedValue({
+        activo: true,
+        matchPassword: jest.fn().mockResolvedValue(false),
+      }),
+    });
+    const res = createResponse();
+
+    await loginEstudiante(
+      { body: { email: 'estudiante@example.com', password: 'incorrecta' } },
+      res
+    );
+
+    expect(res.status).toHaveBeenCalledWith(401);
+    expect(mockGenerateToken).not.toHaveBeenCalled();
   });
 
   it('devuelve perfil del usuario autenticado', () => {

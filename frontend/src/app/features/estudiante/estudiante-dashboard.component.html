@@ -1,0 +1,23 @@
+<main class="student-dashboard container py-5">
+  <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+    <div>
+      <p class="student-eyebrow mb-1">Campus Virtual</p>
+      <h1 class="mb-1">Panel del estudiante</h1>
+      <p class="text-secondary mb-0">Gestiona tu experiencia de aprendizaje.</p>
+    </div>
+    <button class="btn btn-outline-secondary" type="button" (click)="logout()">Cerrar sesión</button>
+  </header>
+
+  <section class="row g-4" aria-label="Menú del estudiante">
+    <div class="col-12 col-md-6 col-lg-4">
+      <a routerLink="/estudiante/evaluar" class="student-menu-card card h-100 text-decoration-none shadow-sm">
+        <div class="card-body p-4">
+          <span class="student-menu-icon" aria-hidden="true"><i class="bi bi-star-fill"></i></span>
+          <h2 class="h4 mt-4">Calificar Instructor</h2>
+          <p class="text-secondary mb-0">Comparte tu experiencia en las clases teóricas y prácticas.</p>
+          <span class="student-menu-link mt-4">Realizar evaluación <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>

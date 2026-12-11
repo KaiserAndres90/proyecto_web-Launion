@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.student-login {
+  background:
+    radial-gradient(ellipse at 10% 10%, rgb(140 198 63 / 15%), transparent 38%),
+    #f4f6f1;
+}
+
+.student-login__card {
+  max-width: 500px;
+  background: #fff;
+}
+
+.student-login__brand img {
+  width: min(100%, 380px);
+  height: 140px;
+  object-fit: contain;
+}
+
+.student-login__icon {
+  display: inline-grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(140 198 63 / 16%);
+  color: #638d12;
+  font-size: 1.7rem;
+}
+
+.student-login__submit {
+  border: 0;
+  background-color: #88c000;
+  color: #202519;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.student-login__submit:hover,
+.student-login__submit:focus-visible {
+  background-color: #78aa00;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.student-login__submit:disabled {
+  background-color: #a4c86a;
+  color: #333;
+}
+
+.student-login__forgot {
+  color: #547a0b;
+  font-weight: 600;
+}
+
+.student-login__forgot:hover {
+  color: #333;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-login__submit {
+    transition: none;
+  }
+
+  .student-login__submit:hover,
+  .student-login__submit:focus-visible {
+    transform: none;
+  }
+}

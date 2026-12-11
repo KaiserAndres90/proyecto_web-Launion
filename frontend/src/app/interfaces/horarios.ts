@@ -7,6 +7,7 @@ export interface Horario {
   cupoMaximo: number;
   cuposOcupados?: number;
   activo?: boolean;
+  instructor?: string | { _id: string; nombre: string } | null;
 }
 
 export interface ApiHorarios {

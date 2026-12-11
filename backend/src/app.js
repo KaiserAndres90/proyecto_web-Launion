@@ -11,6 +11,8 @@ import servicioRoutes from './routes/servicioRoutes.js';
 import novedadRoutes from './routes/novedadRoutes.js';
 import solicitudRoutes from './routes/solicitudRoutes.js';
 import chatRoutes from './routes/chatRoutes.js'; // 👈 NUEVA IMPORTACIÓN
+import evaluacionRoutes from './routes/evaluacionRoutes.js';
+import instructorRoutes from './routes/instructorRoutes.js';
 import errorHandler from './middlewares/errorHandler.js';
 import notFound from './middlewares/notFound.js';
 
@@ -33,6 +35,8 @@ app.use('/api/v1/horarios', horarioRoutes);
 app.use('/api/v1/servicios', servicioRoutes);
 app.use('/api/v1/novedades', novedadRoutes);
 app.use('/api/v1/solicitudes', solicitudRoutes);
+app.use('/api/v1/evaluaciones', evaluacionRoutes);
+app.use('/api/v1/instructores', instructorRoutes);
 app.use('/api/solicitudes', solicitudRoutes);
 app.use('/api/cursos', cursoRoutes);
 app.use('/api/horarios', horarioRoutes);

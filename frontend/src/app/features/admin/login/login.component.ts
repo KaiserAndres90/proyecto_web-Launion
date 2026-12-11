@@ -24,13 +24,10 @@ export class LoginComponent {
   protected isSubmitting = false;
 
   protected handleSubmit(): void {
-    console.log('works');
-
     this.credentialsForm.markAllAsTouched();
     this.loginError = '';
 
     if (!this.credentialsForm.valid) {
-      console.warn('Formulario inválido', this.credentialsForm.errors, this.credentialsForm.value);
       return;
     }
 
@@ -45,8 +42,6 @@ export class LoginComponent {
 
     this.loginService.login(credential).subscribe({
       next: (response) => {
-        console.log(response);
-
         const loginFueExitoso = response.success === true || response.resultado === 'bien';
         const token = response.data ?? response.token;
 
@@ -57,13 +52,10 @@ export class LoginComponent {
           return;
         }
         localStorage.setItem('token', token);
-        console.log('TOKEN GUARDADO EN localStorage (token):', localStorage.getItem('token'));
 
         const decoded = this.loginService.decodeToken(token);
-        console.log('Token decodificado:', decoded);
 
         const rol = decoded?.rol ?? response.usuario?.rol;
-        console.log('Rol del usuario:', rol);
 
         const rolesAdministrativos = ['admin', 'gerente'];
         const rolesAuxiliares = [
@@ -72,15 +64,17 @@ export class LoginComponent {
           'aux_practica',
           'aux_documentacion',
         ];
+        const esEstudiante = rol === 'estudiante';
 
         if (rolesAdministrativos.includes(rol)) {
           void this.router.navigateByUrl('/admin/inicio');
         } else if (rolesAuxiliares.includes(rol)) {
           void this.router.navigateByUrl('/auxiliar/inicio');
+        } else if (esEstudiante) {
+          void this.router.navigateByUrl('/estudiante/inicio');
         } else {
           localStorage.removeItem('token');
           this.loginError = 'El usuario no tiene un rol autorizado para ingresar al sistema.';
-          console.warn('Rol sin acceso:', rol);
         }
 
         this.isSubmitting = false;

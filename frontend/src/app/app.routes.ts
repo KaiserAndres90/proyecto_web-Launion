@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard, authGuard, auxiliarGuard } from './guards/auth.guard';
+import { estudianteGuard } from './guards/estudiante.guard';
 import { AuxiliarDashboardComponent } from './features/auxiliar/auxiliar-dashboard.component';
 import { DashboardComponent } from './features/admin/dashboard/dashboard.component';
 import { DashboardHomeComponent } from './features/admin/dashboard-home/dashboard-home.component';
@@ -9,6 +10,7 @@ import { Recover } from './features/admin/recover/recover.component';
 import { ReportesComponent } from './features/admin/reportes/reportes.component';
 import { SolicitudesComponent } from './features/admin/solicitudes/solicitudes.component';
 import { HorariosAdminComponent } from './features/admin/horarios/horarios-admin.component';
+import { MatriculaEstudianteComponent } from './features/admin/matricula-estudiante/matricula-estudiante.component';
 import { ContactoComponent } from './features/public/contacto/contacto.component';
 import { HorariosComponent } from './features/public/horarios/horarios.component';
 import { InicioComponent } from './features/public/inicio/inicio.component';
@@ -36,7 +38,39 @@ export const routes: Routes = [
 
   { path: 'admin/login', component: LoginComponent },
   { path: 'admin/recover', component: Recover },
+  {
+    path: 'estudiante/login',
+    loadComponent: () =>
+      import('./features/estudiante/login-estudiante/login-estudiante.component').then(
+        (component) => component.LoginEstudianteComponent,
+      ),
+  },
   { path: 'auxiliar', redirectTo: 'auxiliar/inicio', pathMatch: 'full' },
+  { path: 'estudiante', redirectTo: 'estudiante/inicio', pathMatch: 'full' },
+  {
+    path: 'estudiante/dashboard',
+    canActivate: [estudianteGuard],
+    loadComponent: () =>
+      import('./features/estudiante/estudiante-dashboard.component').then(
+        (component) => component.EstudianteDashboardComponent,
+      ),
+  },
+  {
+    path: 'estudiante/inicio',
+    canActivate: [estudianteGuard],
+    loadComponent: () =>
+      import('./features/estudiante/estudiante-dashboard.component').then(
+        (component) => component.EstudianteDashboardComponent,
+      ),
+  },
+  {
+    path: 'estudiante/evaluar',
+    canActivate: [estudianteGuard],
+    loadComponent: () =>
+      import('./features/estudiante/evaluar-instructor.component').then(
+        (component) => component.EvaluarInstructorComponent,
+      ),
+  },
   {
     path: 'auxiliar/inicio',
     component: AuxiliarDashboardComponent,
@@ -53,6 +87,21 @@ export const routes: Routes = [
       { path: 'cursos', component: CursosComponent },
       { path: 'horarios', component: HorariosAdminComponent },
       { path: 'reportes', component: ReportesComponent },
+      {
+        path: 'evaluaciones',
+        loadComponent: () =>
+          import('./features/admin/evaluaciones/admin-evaluaciones.component').then(
+            (component) => component.AdminEvaluacionesComponent,
+          ),
+      },
+      { path: 'matricula-estudiante', component: MatriculaEstudianteComponent },
+      {
+        path: 'registro-instructor',
+        loadComponent: () =>
+          import('./features/admin/registro-instructor/registro-instructor.component').then(
+            (component) => component.RegistroInstructorComponent,
+          ),
+      },
     ],
   },
   { path: '**', component: NotFoundComponent },

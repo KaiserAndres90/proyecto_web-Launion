@@ -14,7 +14,7 @@ const obtenerDatosPublicos = (usuario) => {
 };
 
 export const registrarUsuario = async (req, res) => {
-  const { nombre, email, telefono, password, rol } = req.body;
+  const { nombre, email, telefono, password, rol, categoriaCurso } = req.body;
   const rolesPermitidos = [
     'admin',
     'gerente',
@@ -22,6 +22,7 @@ export const registrarUsuario = async (req, res) => {
     'aux_practica',
     'aux_documentacion',
     'aux_atencion',
+    'estudiante',
   ];
 
   const usuario = await Usuario.create({
@@ -30,6 +31,7 @@ export const registrarUsuario = async (req, res) => {
     telefono,
     password,
     rol: rolesPermitidos.includes(rol) ? rol : 'aux_atencion',
+    ...(rol === 'estudiante' ? { categoriaCurso } : {}),
   });
 
   const token = generateToken(usuario._id, usuario.rol);
@@ -68,6 +70,43 @@ export const login = async (req, res) => {
     resultado: 'bien',
     token,
     data: token,
+    usuario: obtenerDatosPublicos(usuario),
+  });
+};
+
+export const loginEstudiante = async (req, res) => {
+  const { email, password } = req.body;
+  const usuario = await Usuario.findOne({
+    email: email.trim().toLowerCase(),
+  }).select('+password');
+
+  if (
+    !usuario ||
+    !usuario.activo ||
+    !(await usuario.matchPassword(password))
+  ) {
+    return res.status(401).json({
+      success: false,
+      message: 'Credenciales inválidas',
+    });
+  }
+
+  // El endpoint del campus autentica credenciales válidas solo para estudiantes.
+  if (usuario.rol !== 'estudiante') {
+    return res.status(403).json({
+      success: false,
+      message: 'Acceso denegado: esta plataforma es solo para estudiantes',
+    });
+  }
+
+  usuario.ultimoAcceso = new Date();
+  await usuario.save();
+
+  const token = generateToken(usuario._id, usuario.rol);
+
+  return res.status(200).json({
+    success: true,
+    token,
     usuario: obtenerDatosPublicos(usuario),
   });
 };

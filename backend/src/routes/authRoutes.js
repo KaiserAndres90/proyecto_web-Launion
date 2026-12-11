@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { validationResult, body } from 'express-validator';
 import {
   login,
+  loginEstudiante,
   forgotPassword,
   obtenerPerfil,
   registrarUsuario,
@@ -41,8 +42,12 @@ router.post(
     .withMessage('La contraseña debe tener al menos 6 caracteres'),
   body('rol')
     .optional()
-    .isIn(['admin', 'gerente', 'aux_teoria', 'aux_practica', 'aux_documentacion', 'aux_atencion'])
+    .isIn(['admin', 'gerente', 'aux_teoria', 'aux_practica', 'aux_documentacion', 'aux_atencion', 'estudiante'])
     .withMessage('El rol proporcionado no es válido'),
+  body('categoriaCurso')
+    .if(body('rol').equals('estudiante'))
+    .isIn(['A1', 'A2', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'])
+    .withMessage('La categoría del curso no es válida para el estudiante'),
   validarSolicitud,
   registrarUsuario
 );
@@ -68,6 +73,29 @@ router.post(
   }),
   validarSolicitud,
   login
+);
+
+router.post(
+  '/login-estudiante',
+  body().custom((valor, { req }) => {
+    if (
+      typeof req.body.email !== 'string' ||
+      typeof req.body.password !== 'string' ||
+      req.body.password.length === 0
+    ) {
+      throw new Error('El email y la contraseña son obligatorios');
+    }
+
+    const email = req.body.email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      throw new Error('El email no es válido');
+    }
+
+    req.body.email = email.toLowerCase();
+    return true;
+  }),
+  validarSolicitud,
+  loginEstudiante
 );
 
 router.post('/forgot-password', forgotPassword);

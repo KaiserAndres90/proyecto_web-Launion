@@ -17,6 +17,9 @@ export class DashboardComponent {
     { label: 'Cursos', route: '/admin/cursos', icon: 'bi-journal-bookmark-fill' },
     { label: 'Horarios', route: '/admin/horarios', icon: 'bi-calendar-week-fill' },
     { label: 'Reportes', route: '/admin/reportes', icon: 'bi-file-earmark-bar-graph-fill' },
+    { label: 'Evaluaciones', route: '/admin/evaluaciones', icon: 'bi-clipboard-data-fill' },
+    { label: 'Matrícula estudiantes', route: '/admin/matricula-estudiante', icon: 'bi-person-vcard-fill' },
+    { label: 'Instructores', route: '/admin/registro-instructor', icon: 'bi-person-badge-fill' },
   ];
 
   protected toggleSidebar(): void {

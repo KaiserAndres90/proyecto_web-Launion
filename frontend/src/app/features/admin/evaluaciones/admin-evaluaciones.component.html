@@ -1,0 +1,108 @@
+<section class="container-fluid px-3 px-lg-4 py-4" aria-labelledby="evaluations-title">
+  <div class="mb-4">
+    <p class="eyebrow">Administración</p>
+    <h1 id="evaluations-title" class="h2 fw-bold mb-2">Evaluaciones de instructores</h1>
+    <p class="text-secondary mb-0">Promedios y comentarios enviados por los estudiantes.</p>
+  </div>
+
+  @if (cargando()) {
+    <div class="alert alert-light border" role="status">Cargando estadísticas de evaluaciones...</div>
+  } @else if (error()) {
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  } @else {
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <article class="card evaluation-kpi h-100 shadow-sm">
+          <div class="card-body">
+            <p class="text-secondary fw-semibold mb-2">Promedio General Teórico</p>
+            <p class="display-6 fw-bold mb-0">
+              {{ promedioTeorico() === null ? '—' : (promedioTeorico() | number: '1.1-2') }}
+              <span class="fs-6 text-secondary">/ 5</span>
+            </p>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="card evaluation-kpi h-100 shadow-sm">
+          <div class="card-body">
+            <p class="text-secondary fw-semibold mb-2">Promedio General Práctico</p>
+            <p class="display-6 fw-bold mb-0">
+              {{ promedioPractico() === null ? '—' : (promedioPractico() | number: '1.1-2') }}
+              <span class="fs-6 text-secondary">/ 5</span>
+            </p>
+          </div>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="card evaluation-kpi h-100 shadow-sm">
+          <div class="card-body">
+            <p class="text-secondary fw-semibold mb-2">Total Evaluaciones</p>
+            <p class="display-6 fw-bold mb-0">{{ totalEvaluaciones() }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="card shadow-sm" aria-labelledby="instructor-results-title">
+      <div class="card-body p-3 p-lg-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+          <div>
+            <h2 id="instructor-results-title" class="h5 fw-bold mb-1">Resultados por instructor</h2>
+            <p class="small text-secondary mb-0">La fecha corresponde a la evaluación más reciente.</p>
+          </div>
+          <label class="visually-hidden" for="search-instructor">Buscar por nombre de instructor</label>
+          <input
+            id="search-instructor"
+            class="form-control search-instructor"
+            type="search"
+            placeholder="Buscar instructor..."
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          />
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Instructor</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Nota Teórica</th>
+                <th scope="col">Nota Práctica</th>
+                <th scope="col">Comentarios recientes</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of evaluacionesFiltradas(); track trackByInstructor($index, item)) {
+                <tr>
+                  <td class="fw-semibold">{{ item.instructor.nombre }}</td>
+                  <td>{{ item.fecha ? (item.fecha | date: 'mediumDate') : '—' }}</td>
+                  <td>{{ item.promedioTeorico === null ? '—' : (item.promedioTeorico | number: '1.1-2') }}</td>
+                  <td>{{ item.promedioPractico === null ? '—' : (item.promedioPractico | number: '1.1-2') }}</td>
+                  <td>
+                    @if (item.comentariosRecientes.length) {
+                      @for (comentario of item.comentariosRecientes; track $index) {
+                        <p class="small mb-1">
+                          <span class="text-secondary">{{ comentario.fecha ? (comentario.fecha | date: 'shortDate') : '' }}</span>
+                          {{ comentario.comentario }}
+                        </p>
+                      }
+                    } @else {
+                      <span class="text-secondary small">Sin comentarios</span>
+                    }
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="text-center text-secondary py-4">
+                    {{ busqueda() ? 'No hay instructores que coincidan con la búsqueda.' : 'Aún no hay evaluaciones registradas.' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  }
+</section>

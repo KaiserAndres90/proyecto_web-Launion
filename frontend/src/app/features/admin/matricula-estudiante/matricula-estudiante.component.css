@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.enrollment-page {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.enrollment-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.enrollment-heading__icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 1rem;
+  background: rgb(136 192 0 / 14%);
+  color: #638d12;
+  font-size: 1.6rem;
+}
+
+.enrollment-heading p:first-child {
+  color: #638d12;
+  letter-spacing: 0.08em;
+}
+
+.enrollment-card {
+  border-radius: 1rem;
+}
+
+.form-control,
+.form-select {
+  min-height: 46px;
+  border-color: #d9ded0;
+}
+
+.enrollment-submit {
+  border: 0;
+  border-radius: 0.6rem;
+  background: #88c000;
+  color: #252820;
+  font-weight: 700;
+}
+
+.enrollment-submit:hover,
+.enrollment-submit:focus-visible {
+  background: #78aa00;
+  color: #fff;
+}
+
+.enrollment-submit:disabled {
+  background: #a9c96b;
+  color: #333;
+}

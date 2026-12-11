@@ -1,0 +1,33 @@
+.eyebrow {
+  color: #547b1b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.instructor-card {
+  border-radius: 1rem;
+  max-width: 760px;
+}
+
+.btn-cea {
+  background: #8cc63f;
+  border: 1px solid #8cc63f;
+  color: #333;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+}
+
+.btn-cea:hover,
+.btn-cea:focus-visible {
+  background: #79ad34;
+  border-color: #79ad34;
+  color: #222;
+}
+
+.btn-cea:disabled {
+  background: #b7d88d;
+  border-color: #b7d88d;
+  color: #444;
+}

@@ -31,8 +31,15 @@ const usuarioSchema = new mongoose.Schema(
     },
     rol: {
       type: String,
-      enum: ['admin', 'gerente', 'aux_teoria', 'aux_practica', 'aux_documentacion', 'aux_atencion'],
+      enum: ['admin', 'gerente', 'aux_teoria', 'aux_practica', 'aux_documentacion', 'aux_atencion', 'estudiante'],
       default: 'aux_atencion',
+    },
+    categoriaCurso: {
+      type: String,
+      enum: ['A1', 'A2', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'],
+      required: function () {
+        return this.rol === 'estudiante';
+      },
     },
     activo: {
       type: Boolean,

@@ -1,0 +1,63 @@
+<main class="student-login min-vh-100 d-flex align-items-center justify-content-center px-3 py-5">
+  <section class="student-login__card card border-0 shadow-lg rounded-4 w-100" aria-labelledby="student-login-title">
+    <div class="card-body p-4 p-md-5">
+      <a class="student-login__brand d-block text-center mb-4" routerLink="/inicio" aria-label="Volver al inicio">
+        <img src="/logo-cea.jpg" alt="CEA Conductores La Unión">
+      </a>
+
+      <header class="text-center mb-4">
+        <span class="student-login__icon" aria-hidden="true">
+          <i class="bi bi-mortarboard-fill"></i>
+        </span>
+        <h1 id="student-login-title" class="h3 fw-bold mt-3 mb-2">Campus Virtual - Estudiantes</h1>
+        <p class="text-secondary mb-0">
+          Ingresa para consultar tus cursos y calificar a tus instructores
+        </p>
+      </header>
+
+      <form [formGroup]="credentialsForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="mb-3">
+          <label for="student-email" class="form-label fw-semibold">Correo Electrónico</label>
+          <input
+            id="student-email"
+            class="form-control form-control-lg"
+            type="email"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="nombre@correo.com"
+          >
+          @if (credentialsForm.controls.email.touched && credentialsForm.controls.email.invalid) {
+            <div class="form-text text-danger">Ingresa un correo electrónico válido.</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="student-password" class="form-label fw-semibold">Contraseña</label>
+          <input
+            id="student-password"
+            class="form-control form-control-lg"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Ingresa tu contraseña"
+          >
+          @if (credentialsForm.controls.password.touched && credentialsForm.controls.password.invalid) {
+            <div class="form-text text-danger">La contraseña es obligatoria.</div>
+          }
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2" role="alert">{{ errorMessage }}</div>
+        }
+
+        <button class="btn student-login__submit btn-lg w-100 mt-2" type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Ingresando...' : 'Ingresar al Campus' }}
+        </button>
+      </form>
+
+      <a class="student-login__forgot d-block text-center mt-4" routerLink="/admin/recover">
+        ¿Olvidaste tu contraseña?
+      </a>
+    </div>
+  </section>
+</main>

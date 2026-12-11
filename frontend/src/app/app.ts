@@ -35,7 +35,8 @@ export class AppComponent {
 
   private setPublicLayoutVisibility(url: string): void {
     const normalizedUrl = url.split('?')[0];
-    const isAdminRoute = normalizedUrl.startsWith('/admin');
+    const isAdminRoute =
+      normalizedUrl.startsWith('/admin') || normalizedUrl.startsWith('/estudiante');
     const knownPublicRoutes = ['/inicio', '/servicios', '/horarios', '/tramites', '/contacto', '/solicitud', '/auxiliar', '/auxiliar/inicio'];
     const isKnownRoute =
       normalizedUrl === '/' ||
